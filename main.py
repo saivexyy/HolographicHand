@@ -161,6 +161,16 @@ def find_frames_folder():
 
         return direct
 
+    # GitHub upload may place animation images in the repository root.
+    # If no jellyfish_frames folder exists, use PNG/JPG files beside main.py.
+    root_images = [
+        name for name in os.listdir(SCRIPT_DIR)
+        if name.lower().endswith((".png", ".jpg", ".jpeg"))
+    ]
+
+    if root_images:
+        return SCRIPT_DIR
+
 
     search_locations = [
 
